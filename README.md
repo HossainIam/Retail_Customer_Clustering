@@ -1,4 +1,3 @@
-
 # Retail Customer Segmentation with K-means and K-means++ (from scratch)
 
 Course project for **Big Data** at **HNU (Neu-Ulm University of Applied Sciences)**.
@@ -22,8 +21,8 @@ pp. 1027–1035.
 | After cleaning (no missing CustomerID/Description, no duplicates) | 401,604 |
 | Customers | 4,372 |
 
-The dataset is not included in this repository. Download `OnlineRetail.csv` from Kaggle
-and place it in the project folder.
+The dataset is not stored in this repository: the notebook downloads it automatically
+from Kaggle with `kagglehub`.
 
 ---
 
@@ -72,6 +71,12 @@ both algorithms; **k = 3** was selected.
 3× higher), which matches the main claim of the paper: careful seeding improves both
 speed and clustering quality.
 
+| Elbow method: K-means++ | Elbow method: K-means |
+|---|---|
+| ![K-means++ elbow](images/elbow_kmeanspp.png) | ![K-means elbow](images/elbow_kmeans.png) |
+
+![K-means++ clusters](images/clusters_kmeanspp.png)
+
 ### Customer clusters (K-means++)
 
 | Cluster | Customers | Avg. recency (days) | Avg. frequency | Avg. monetary (£) |
@@ -106,19 +111,24 @@ few very high-value, very active customers.
 ## Project Structure
 ```
 Retail_Customer_Clustering/
-├── Retail_Customer__K-means_Clustering.ipynb
+├── images/                                  # elbow and cluster charts
+├── retail_customer_kmeans_clustering.ipynb  # full analysis
+├── requirements.txt
+├── LICENSE
 └── README.md
 ```
 
 ## How to Run
 ```bash
-pip install numpy pandas matplotlib
-jupyter notebook Retail_Customer__K-means_Clustering.ipynb
+git clone https://github.com/HossainIam/Retail_Customer_Clustering.git
+cd Retail_Customer_Clustering
+pip install -r requirements.txt
+jupyter notebook retail_customer_kmeans_clustering.ipynb
 ```
-Place `OnlineRetail.csv` (from Kaggle) in the same folder before running.
+The notebook downloads the dataset from Kaggle automatically on the first run.
 
 ## Tools
-Python · NumPy · pandas · Matplotlib · Jupyter
+Python · NumPy · pandas · Matplotlib · Jupyter · kagglehub
 
 ## Author
 **Md Farhad Hossain**, MSc AI & Data Analytics (HNU)
